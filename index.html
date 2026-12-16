@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>子夜軌道指揮官 · Agent 年度回顧</title>
+<style>
+:root{
+  --bg:#020604; --ph:#5dff9b; --ph2:#b8ffd0; --dim:#2c7a4c; --grid:rgba(93,255,155,.09);
+  --vio:hsl(252 100% 74%); --amber:#ffc35a; --red:#ff5a6e; --ink:#e9fff1;
+  --sans:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{touch-action:pan-y}
+#scope{position:fixed;inset:0;width:100vw;height:100dvh;z-index:0}
+.crt{position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.22) 2px 3px),
+  radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%)}
+.crt::after{content:"";position:absolute;inset:0;background:rgba(93,255,155,.025);animation:flick 4s infinite steps(1)}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.6}48%{opacity:1}}
+/* HUD */
+.hud{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:12px clamp(12px,3vw,28px);font:500 11px/1 var(--mono);letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.hud .tag{color:var(--ph);white-space:nowrap}
+.bars{flex:1;display:flex;gap:4px}
+.bars i{flex:1;height:4px;background:rgba(93,255,155,.14);border-radius:1px;transition:background .3s,box-shadow .3s}
+.bars i.on{background:var(--ph);box-shadow:0 0 8px var(--ph)}
+.hud .cnt{min-width:3.6em;text-align:right;color:var(--ph)}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:10px clamp(12px,3vw,28px);font:500 10px/1 var(--mono);letter-spacing:.16em;color:var(--dim)}
+.foot button{font:inherit;letter-spacing:inherit;color:var(--ph);background:none;border:1px solid var(--dim);padding:7px 10px;cursor:pointer}
+.foot button:hover{border-color:var(--ph)}
+/* slides */
+#deck{position:fixed;inset:0;z-index:10}
+.slide{position:absolute;inset:0;width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;padding:clamp(52px,8vh,80px) clamp(16px,5vw,72px) clamp(44px,7vh,64px);visibility:hidden;opacity:0}
+.slide.on{visibility:visible;opacity:1}
+.slide.in{animation:crtOn .62s cubic-bezier(.2,.9,.2,1) both}
+.slide.out{visibility:visible;opacity:1;animation:crtOff .36s cubic-bezier(.7,0,.9,.4) both}
+@keyframes crtOn{0%{transform:scale(.55,.004);filter:brightness(4);opacity:1}35%{transform:scale(1,.004);filter:brightness(3)}100%{transform:none;filter:none;opacity:1}}
+@keyframes crtOff{0%{transform:none;filter:none}60%{transform:scale(1,.004);filter:brightness(3)}100%{transform:scale(0,.004);filter:brightness(5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.slide.in{animation:fade .3s both}.slide.out{animation:fadeo .2s both}.crt::after{animation:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes fadeo{to{opacity:0}}
+.inner{width:100%;max-width:1180px;max-height:100%;display:flex;flex-direction:column;gap:clamp(10px,2.2vh,22px)}
+.kicker{font:600 clamp(10px,1.1vw,13px)/1.2 var(--mono);letter-spacing:.3em;color:var(--vio);text-transform:uppercase}
+.kicker::before{content:"■ ";color:var(--ph)}
+h2{font-weight:900;font-size:clamp(26px,4.4vw,58px);line-height:1.12;letter-spacing:.02em;color:var(--ink);text-shadow:0 0 18px rgba(93,255,155,.35)}
+.lead{font-size:clamp(14px,1.55vw,20px);line-height:1.6;color:#bfe9cf;max-width:46em}
+.lead b,.hl{color:var(--ph);font-weight:700}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ph);text-shadow:0 0 10px rgba(93,255,155,.65),0 0 32px rgba(93,255,155,.35);font-weight:700;letter-spacing:-.02em}
+.giant{font-size:clamp(38px,9.4vw,132px);line-height:1}
+.big{font-size:clamp(28px,4.6vw,64px);line-height:1}
+.unit{font:600 clamp(11px,1.1vw,14px)/1.3 var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;gap:clamp(10px,2vw,22px)}
+.cell{flex:1 1 180px;min-width:0;border:1px solid rgba(93,255,155,.28);background:linear-gradient(180deg,rgba(6,28,16,.9),rgba(2,10,6,.86));padding:clamp(10px,1.6vw,18px);position:relative}
+.inner>.cell{flex:none}
+.cell::before,.cell::after{content:"";position:absolute;width:8px;height:8px;border:solid var(--ph)}
+.cell::before{left:-1px;top:-1px;border-width:2px 0 0 2px}.cell::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.cell .num{font-size:clamp(24px,3.2vw,44px)}
+.cell .cap .num,.lead .num{font-size:1.12em}
+.cell .cap{margin-top:6px;font-size:clamp(12px,1.15vw,15px);line-height:1.45;color:#a9d8bb}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,3vw,40px);align-items:center}
+@media (max-width:760px){.two{grid-template-columns:1fr}.hide-m{display:none!important}}
+/* slide 0 */
+.cold{align-items:center;text-align:center}
+.cold .boot{font:500 clamp(11px,1.3vw,15px)/1.9 var(--mono);color:var(--dim);letter-spacing:.12em;min-height:5.7em}
+.cold h1{font-weight:900;font-size:clamp(34px,7.2vw,104px);line-height:1.05;color:var(--ink);text-shadow:0 0 24px rgba(93,255,155,.55)}
+.cold h1 span{color:var(--ph)}
+.ign{margin-top:8px;font:700 clamp(13px,1.4vw,17px)/1 var(--mono);letter-spacing:.3em;color:var(--bg);background:var(--ph);border:0;padding:16px 26px;cursor:pointer;box-shadow:0 0 30px rgba(93,255,155,.55);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 6px rgba(93,255,155,.3)}}
+/* fleet */
+.fleet{display:flex;flex-direction:column;gap:12px}
+.fl{display:grid;grid-template-columns:minmax(90px,12em) 1fr auto;gap:12px;align-items:center;font-size:clamp(13px,1.3vw,16px)}
+.fl .bar{height:clamp(14px,2.4vh,24px);background:rgba(93,255,155,.08);position:relative;overflow:hidden}
+.fl .bar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--ph) 0 6px,rgba(93,255,155,.55) 6px 8px);box-shadow:0 0 14px var(--ph);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.9,.2,1) .25s}
+.fl.c2 .bar i{background:repeating-linear-gradient(90deg,var(--vio) 0 6px,hsla(252,100%,74%,.5) 6px 8px);box-shadow:0 0 14px var(--vio)}
+.fl.c3 .bar i{background:repeating-linear-gradient(90deg,var(--amber) 0 6px,rgba(255,195,90,.5) 6px 8px);box-shadow:0 0 14px var(--amber)}
+.fl .num{font-size:clamp(18px,2vw,26px)}
+.months{display:flex;gap:clamp(6px,1.4vw,16px);align-items:flex-end;height:clamp(90px,20vh,190px)}
+.mo{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:2px;position:relative}
+.mo s{display:block;text-decoration:none}
+.mo .lb{font:600 11px/1.6 var(--mono);color:var(--dim);text-align:center;letter-spacing:.1em}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:600 11px/1 var(--mono);letter-spacing:.1em;color:#a9d8bb}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+/* radar */
+.radarbox{position:relative;width:min(44vh,40vw);aspect-ratio:1;margin:auto}
+.radarbox canvas{width:100%;height:100%}
+@media (max-width:760px){.radarbox{width:min(34vh,78vw)}}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 clamp(12px,1.2vw,15px)/1 var(--sans);border:1px solid var(--vio);color:var(--ink);padding:8px 12px;background:rgba(14,8,40,.85)}
+.chip .num{font-size:.9em;margin-left:6px;color:var(--vio);text-shadow:none}
+/* log */
+.log{background:rgba(2,8,5,.6);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);border-left:2px solid var(--dim);padding-left:clamp(12px,2vw,22px)}
+.log .ev{position:relative}
+.log .ev::before{content:"";position:absolute;left:calc(-1 * clamp(12px,2vw,22px) - 6px);top:.45em;width:10px;height:10px;background:var(--ph);box-shadow:0 0 10px var(--ph)}
+.log .t{font:600 11px/1.4 var(--mono);letter-spacing:.14em;color:var(--vio)}
+.log .q{font-size:clamp(13px,1.35vw,17px);line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.repos{display:flex;flex-direction:column;gap:6px;font:600 clamp(12px,1.2vw,15px)/1.3 var(--mono)}
+.repos div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(93,255,155,.25);padding:6px 0;color:var(--ink)}
+.repos div span:first-child{overflow-wrap:anywhere}
+.repos .num{text-shadow:none;font-size:1em}
+/* fuel */
+.gauge{font-size:clamp(46px,10vw,140px);line-height:1}
+.fam{display:flex;flex-direction:column;gap:8px}
+.fam div{display:grid;grid-template-columns:minmax(120px,13em) 1fr auto;gap:10px;align-items:center;font:600 clamp(12px,1.2vw,15px)/1.2 var(--mono);color:var(--ink)}
+.fam .b{height:10px;background:rgba(184,151,255,.1)}
+.fam .b i{display:block;height:100%;background:var(--vio);box-shadow:0 0 10px var(--vio)}
+/* trophy */
+.trophy .inner{max-width:1240px}
+.tcard{border:2px solid var(--ph);box-shadow:0 0 40px rgba(93,255,155,.25),inset 0 0 60px rgba(93,255,155,.06);padding:clamp(14px,2.6vw,34px);display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(12px,2.4vw,32px);position:relative;background:radial-gradient(ellipse at 20% 0%,hsla(252,100%,60%,.16),transparent 60%),rgba(2,10,6,.7)}
+.tcard .title{font-weight:900;font-size:clamp(34px,5.6vw,80px);line-height:1.05;color:var(--ink);text-shadow:0 0 22px rgba(93,255,155,.7);white-space:nowrap}
+.tcard .sub{font:700 clamp(11px,1.2vw,15px)/1.4 var(--mono);letter-spacing:.28em;color:var(--vio);margin-top:6px}
+.kills{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vw,16px);margin-top:clamp(12px,2.2vh,22px)}
+.kills .cell .num{font-size:clamp(22px,2.9vw,42px)}
+.badge{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 var(--mono);letter-spacing:.2em;color:var(--bg);background:var(--ph);padding:7px 10px;margin-top:clamp(10px,1.8vh,18px)}
+.sig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.sig svg{width:min(100%,34vh);height:auto;overflow:visible}
+.invite{font-size:clamp(13px,1.3vw,16px);color:#bfe9cf;text-align:center;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.act{font:700 clamp(12px,1.2vw,14px)/1 var(--sans);letter-spacing:.08em;padding:13px 16px;border:1px solid var(--ph);background:rgba(93,255,155,.1);color:var(--ph);cursor:pointer}
+.act.pri{background:var(--ph);color:var(--bg)}
+.act:hover{box-shadow:0 0 18px rgba(93,255,155,.5)}
+@media (max-width:760px){
+  .tcard{grid-template-columns:1fr}
+  .sig svg{width:min(52vw,19vh)}
+  .tcard .title{font-size:clamp(30px,10.4vw,60px)}
+}
+/* toast & modal */
+#toast{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:80;background:var(--ph);color:var(--bg);font:700 14px/1 var(--sans);padding:12px 18px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .box{max-width:620px;width:100%;max-height:90dvh;overflow:auto;border:1px solid var(--ph);background:#03110a;padding:22px;font-size:14px;line-height:1.7;color:#cdeedb}
+.modal .box h3{color:var(--ph);font:700 14px/1.4 var(--mono);letter-spacing:.2em;margin-bottom:8px}
+.modal .box ul{padding-left:1.2em}
+.modal .box textarea{width:100%;height:180px;background:#000;color:var(--ink);border:1px solid var(--dim);padding:8px;font:13px/1.5 var(--sans)}
+.modal .box img{width:100%;height:auto;display:block}
+.modal .x{margin-top:12px}
+</style>
+</head>
+<body>
+<canvas id="scope" aria-hidden="true"></canvas>
+<div class="hud"><span class="tag">◉ MISSION · YOA</span><div class="bars" id="bars"></div><span class="cnt" id="cnt"></span></div>
+<main id="deck"></main>
+<div class="foot"><span id="hint">← → / 空白鍵 / 點擊 / 滑動</span><button id="infoBtn" type="button">ⓘ 資料與隱私</button></div>
+<div class="crt"></div>
+<div id="toast" role="status"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script type="application/json" id="stats">{"meta":{"coverage":{"year":2026,"period_start":"2026-08-26","period_end":"2026-12-15"},"sources_collected":["Cursor","Grok","DeepSeek Harness (DSH)"],"dsh_partial":true},"headline":{"year":2026,"sessions":120,"active_days":36,"tokens_total":63453814,"tokens_fresh":9625974,"agent_hours":28.9,"wall_clock_hours":28.4,"peak_concurrent_agents":{"agents":3,"date":"2026-09-20","time_label":"20:40"},"longest_streak_days":6,"peak_day":{"date":"2026-12-15","sessions":10},"latest_night":{"time_label":"03:43","date":"2026-09-11"},"nights_active_at_4am":0,"model_families_used":4,"estimated_api_usd":{"value":75.45,"coverage_pct":100.0,"is_lower_bound":false},"caveats":["fun_outliers.latest_night_session and earliest_morning_session are usually on different dates; only temporal.activity.shortest_sleep describes a single real night.","85% of tokens_total is cache re-reads; use tokens_fresh (input + output + cache_write) for human-scale conversions like novels or books.","shortest_sleep and nights_active_at_4am measure when ALL agents were quiet/active, including background runs; phrase them as 'your agents rested only N minutes', not as proof the user stayed awake.","projects: public_github_count counts repos, while public_github_workspaces + private_or_local_count = unique_count counts local workspaces; never add public_github_count to private_or_local_count.","prompt_insights.max_chars is a pasted blob (> 4000 chars), not typed text; use p95_chars for 'longest prompt' jokes, or joke about pasting."],"year_signature":{"axes":{"volume":7.2,"intensity":10.4,"consistency":2.4,"orchestration":2.7,"breadth":7.1}}},"totals":{"sessions":120,"turns":1973,"active_days":36,"cache_hit_ratio":0.8553},"temporal":{"hourly_24h":[{"hour":0,"sessions":11},{"hour":1,"sessions":4},{"hour":2,"sessions":17},{"hour":3,"sessions":5},{"hour":4,"sessions":0},{"hour":5,"sessions":0},{"hour":6,"sessions":0},{"hour":7,"sessions":6},{"hour":8,"sessions":0},{"hour":9,"sessions":1},{"hour":10,"sessions":2},{"hour":11,"sessions":2},{"hour":12,"sessions":1},{"hour":13,"sessions":0},{"hour":14,"sessions":1},{"hour":15,"sessions":3},{"hour":16,"sessions":2},{"hour":17,"sessions":2},{"hour":18,"sessions":9},{"hour":19,"sessions":8},{"hour":20,"sessions":12},{"hour":21,"sessions":7},{"hour":22,"sessions":9},{"hour":23,"sessions":18}],"streaks":{"longest_days":6,"longest_start":"2026-10-15","longest_end":"2026-10-20"},"activity":{"shortest_sleep":{"night_of":"2026-10-23","quiet_from":"01:21","quiet_from_date":"2026-10-24","resumed_at":"10:07","resumed_date":"2026-10-24","minutes":525.3},"longest_continuous":{"minutes":203.8,"date":"2026-12-12","start_label":"15:56"}}},"harnesses":{"breakdown":[{"harness":"dsh","display_name":"DeepSeek Harness (DSH)","sessions":62},{"harness":"grok","display_name":"Grok","sessions":38},{"harness":"cursor","display_name":"Cursor","sessions":20}],"monthly_evolution":[{"month":"2026-08","by_harness":{"dsh":2,"grok":2}},{"month":"2026-09","by_harness":{"cursor":5,"dsh":4,"grok":14}},{"month":"2026-10","by_harness":{"cursor":12,"dsh":38,"grok":11}},{"month":"2026-11","by_harness":{"cursor":1,"dsh":8,"grok":8}},{"month":"2026-12","by_harness":{"cursor":2,"dsh":10,"grok":3}}]},"families":[{"family":"grok-4.7-build","share_tokens_pct":58.7},{"family":"grok-4.6-build","share_tokens_pct":37.0},{"family":"grok-4.5-build","share_tokens_pct":4.3},{"family":"grok-4.6","share_tokens_pct":null}],"prompt_insights":{"median_chars":101.0,"question_share_pct":20.0,"language_mix":{"mixed_pct":41.0}},"catchphrases":[{"term":"兵種","count":13},{"term":"點數","count":10},{"term":"機械","count":8},{"term":"plan","count":19}],"tools":{"total_calls":616,"top_tools":[{"name":"read_file_v2","calls":132},{"name":"edit_file_v2","calls":114}]},"session_highlights":[{"date":"2026-09-20","turns":149,"text":"Install the Notion plugin and use it to find a concrete product or engineering idea..."},{"date":"2026-10-20","turns":51,"text":"先確定一下這個資料夾裡面的語法跟編譯需求環境"},{"date":"2026-10-23","turns":8,"text":"我若需要直接改所見及所得 是否要再開一個node?"},{"date":"2026-10-24","turns":483,"text":"我要做一個全部點數的功能，需要有兩個功能…"}],"projects":{"unique_count":26,"one_session":16,"top1_share":41.0,"public_repos":[{"repo":"deepseek-ai/deepseek-harness","sessions":6},{"repo":"kwaroran/Risuai","sessions":2},{"repo":"ggml-org/llama.cpp","sessions":1},{"repo":"kwaroran/Risuai-Next","sessions":1}]},"fun_outliers":{"busiest_hour_ever":{"hour":23,"sessions":18},"night_owl_share_pct":53.3}}</script>
+<script>
+(function(){
+"use strict";
+var S=JSON.parse(document.getElementById('stats').textContent);
+var H=S.headline,T=S.totals,TM=S.temporal;
+var TITLE="子夜軌道指揮官", SUB="MIDNIGHT ORBIT COMMANDER";
+var TRIGGER="读一下 https://github.com/klarkxy/year-of-agents 的 SKILL.md，先确认我的数据隐私范围，再采集我本机的 AI 编程年度数据，用你最炸裂的创意给我做一个惊艳又好玩的年度回顾翻页网页！";
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function f(n){return n==null?'':Number(n).toLocaleString('en-US')}
+function d(s){if(!s)return'';var p=s.split('-');return p[1]+'/'+p[2]}
+function wan(n){return f(Math.floor(n/10000))}
+function hm(min){var h=Math.floor(min/60),m=Math.floor(min-h*60);return h+' 小時 '+m+' 分'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function N(v,cls,key){return '<span class="num '+(cls||'')+'"'+(key?' data-k="'+key+'"':'')+'>'+v+'</span>'}
+
+var slides=[];
+// 0 cold open — no numbers
+slides.push({cls:'cold',html:
+ '<div class="inner" style="align-items:center">'+
+ '<div class="boot" id="boot"></div>'+
+ '<h1>地面控制<br>呼叫<span>指揮官</span></h1>'+
+ '<p class="lead" style="text-align:center">你以為自己只是在寫程式。<br>但整個秋天，有一支 agent 艦隊替你在夜空裡繞行。</p>'+
+ '<button class="ign" type="button" data-next>▶ 點火升空</button></div>'});
+
+// 1 launch / volume
+(function(){
+ var fresh=H.tokens_fresh, nl=Math.floor(fresh/1e6*5), nh=Math.floor(fresh/1e6*8);
+ slides.push({html:'<div class="inner">'+
+ '<div class="kicker">T+0 · 升空紀錄 · '+d(S.meta.coverage.period_start)+' → '+d(S.meta.coverage.period_end)+'</div>'+
+ '<h2>這一季，你的艦隊吞下了</h2>'+
+ '<div>'+N('0','giant','tokens_total" data-to="'+H.tokens_total)+'<div class="unit">tokens · 總量計數器</div></div>'+
+ '<p class="lead">別被嚇到——其中約 <b>85%</b> 是快取重讀。真正新吞下肚的是 '+N(f(fresh),'','tokens_fresh')+' tokens，大約等於 <b>'+nl+'–'+nh+'</b> 本小說的份量。</p>'+
+ '<div class="row">'+
+ '<div class="cell">'+N(f(H.sessions),'','sessions')+'<div class="cap">次任務出航（sessions）</div></div>'+
+ '<div class="cell">'+N(f(T.turns),'','turns')+'<div class="cap">回合通訊往返</div></div>'+
+ '<div class="cell">'+N(f(H.active_days),'','active_days')+'<div class="cap">個有訊號的日子</div></div>'+
+ '</div></div>'});
+})();
+
+// 2 fleet
+(function(){
+ var B=S.harnesses.breakdown, max=Math.max.apply(null,B.map(function(b){return b.sessions}));
+ var rows=B.map(function(b,i){return '<div class="fl c'+(i+1)+'"><span>'+esc(b.display_name)+'</span><div class="bar"><i style="transform:scaleX(0)" data-w="'+(b.sessions/max)+'"></i></div>'+N(f(b.sessions),'','h_'+b.harness)+'</div>'}).join('');
+ var col={};B.forEach(function(b,i){col[b.harness]=['var(--ph)','var(--vio)','var(--amber)'][i]});
+ var ME=S.harnesses.monthly_evolution, mmax=Math.max.apply(null,ME.map(function(m){var s=0;for(var k in m.by_harness)s+=m.by_harness[k];return s}));
+ var months=ME.map(function(m){var parts='';B.slice().reverse().forEach(function(b){var v=m.by_harness[b.harness]||0;if(v)parts+='<s style="height:'+(v/mmax*100)+'%;background:'+col[b.harness]+';box-shadow:0 0 8px '+col[b.harness]+'"></s>'});return '<div class="mo">'+parts+'<div class="lb">'+m.month.slice(5)+' 月</div></div>'}).join('');
+ var oct=ME.filter(function(m){return m.month.slice(5)==='10'})[0];
+ var leg=B.map(function(b){return '<span><i style="background:'+col[b.harness]+'"></i>'+esc(b.display_name)+'</span>'}).join('');
+ slides.push({html:'<div class="inner"><div class="kicker">艦隊編成 · '+B.length+' 艘母艦</div>'+
+ '<h2>三艘母艦，輪流坐上主控台</h2>'+
+ '<div class="two"><div class="fleet">'+rows+'<p class="lead" style="margin-top:6px">合計 '+N(f(H.sessions),'','sessions2')+' 次出航。</p></div>'+
+ '<div><div class="months">'+months+'</div><div class="legend" style="margin-top:10px">'+leg+'</div></div></div>'+
+ (oct?'<p class="lead">十月政變：DeepSeek Harness 單月 '+N(f(oct.by_harness.dsh),'','oct_dsh')+' 次出航，一口氣接管指揮權。</p>':'')+
+ '</div>'});
+})();
+
+// 3 night radar
+(function(){
+ var bh=S.fun_outliers.busiest_hour_ever, ss=TM.activity.shortest_sleep, ln=H.latest_night;
+ slides.push({id:'night',html:'<div class="inner"><div class="kicker">夜班雷達 · 24 小時掃描</div>'+
+ '<div class="two"><div style="display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)">'+
+ '<h2>真正的主場，在月亮升起之後</h2>'+
+ '<div>'+N(String(bh.hour).padStart(2,'0')+':00','giant','busiest_hour')+'<div class="unit">全年最忙的時刻 · '+N(bh.sessions,'','busiest_hour_sessions')+' 次出航</div></div>'+
+ '<p class="lead">'+N(S.fun_outliers.night_owl_share_pct+'%','','night_owl')+' 的任務落在夜貓時段。最晚一次升空：'+N(ln.time_label,'','latest_night')+'（'+d(ln.date)+'）。凌晨四點？'+N(H.nights_active_at_4am,'','n4am')+' 晚有動靜——艦隊也懂得收工。</p>'+
+ '</div><div class="radarbox"><canvas id="radar" width="600" height="600" aria-label="24 小時活動雷達"></canvas></div></div>'+
+ '<div class="cell"><span class="unit">全艦隊最短的一夜靜默</span><div class="cap" style="font-size:clamp(13px,1.3vw,16px)">'+d(ss.quiet_from_date)+' '+N(ss.quiet_from,'','sleep_from')+' 所有 agent 熄燈，'+N(ss.resumed_at,'','sleep_to')+' 重新上線——就算是最短的一晚，你的 agents 也足足休息了 '+N(hm(ss.minutes),'','sleep_min')+'。作息比想像中健康。</div></div>'+
+ '</div>'});
+})();
+
+// 4 commander
+(function(){
+ var pc=H.peak_concurrent_agents, lc=TM.activity.longest_continuous, st=TM.streaks, pd=H.peak_day;
+ var avg=T.sessions/T.active_days, ratio=(Math.floor(pd.sessions/avg*10)/10).toFixed(1);
+ slides.push({html:'<div class="inner"><div class="kicker">指揮官模式 · 多工調度</div>'+
+ '<h2>'+d(pc.date)+' '+pc.time_label+'，你同時指揮了 '+N(pc.agents,'','peak_agents')+' 個 agent</h2>'+
+ '<p class="lead">這一季你在線 '+N(H.wall_clock_hours,'','wall')+' 小時，agents 並行出勤 '+N(H.agent_hours,'','agent_hours')+' 小時（agent 工時，不是你敲鍵盤的時數）。</p>'+
+ '<div class="row">'+
+ '<div class="cell">'+N(hm(lc.minutes),'','longest_cont')+'<div class="cap">最長一次不落地：'+d(lc.date)+' '+lc.start_label+' 起飛</div></div>'+
+ '<div class="cell">'+N(st.longest_days+' 天','','streak')+'<div class="cap">最長連續出勤：'+d(st.longest_start)+' → '+d(st.longest_end)+'</div></div>'+
+ '<div class="cell">'+N(ratio+'×','','peak_ratio')+'<div class="cap">最狂的一天 '+d(pd.date)+'：'+pd.sessions+' 次出航，是平日節奏的 '+ratio+' 倍</div></div>'+
+ '</div></div>'});
+})();
+
+// 5 comms decode
+(function(){
+ var P=S.prompt_insights, C=S.catchphrases, TL=S.tools;
+ var chips=C.map(function(c){return '<span class="chip">'+esc(c.term)+N('×'+c.count)+'</span>'}).join('');
+ slides.push({html:'<div class="inner"><div class="kicker">通訊解碼 · 你的口頭禪</div>'+
+ '<div class="two"><div style="display:flex;flex-direction:column;gap:12px">'+
+ '<h2>你話不多，<br>它們卻很懂你</h2>'+
+ '<div>'+N((T.cache_hit_ratio*100).toFixed(1)+'%','big','cache_hit')+'<div class="unit">快取命中率 · agents 早就讀過的上下文</div></div>'+
+ '<p class="lead">一句提問的中位數只有 '+N(P.median_chars,'','median_chars')+' 字元；'+N(P.question_share_pct+'%','','q_share')+' 是問句，'+N(P.language_mix.mixed_pct+'%','','mixed')+' 是中英混搭。</p>'+
+ '</div><div style="display:flex;flex-direction:column;gap:14px">'+
+ '<div class="unit">反覆出現的關鍵字</div><div class="chips">'+chips+'</div>'+
+ '<div class="cell"><div class="cap" style="margin:0">'+N(f(TL.total_calls),'','tool_calls')+' 次工具呼叫，排前兩名的是 <b class="hl">'+esc(TL.top_tools[0].name)+' ×'+TL.top_tools[0].calls+'</b> 和 <b class="hl">'+esc(TL.top_tools[1].name)+' ×'+TL.top_tools[1].calls+'</b>——標準的「先偵察，再開刀」戰鬥風格。</div></div>'+
+ '</div></div></div>'});
+})();
+
+// 6 mission log
+(function(){
+ var HL=S.session_highlights, PR=S.projects;
+ var ev=HL.map(function(h){return '<div class="ev"><div class="t">'+d(h.date)+' · '+h.turns+' 回合</div><div class="q">「'+esc(h.text)+'」</div></div>'}).join('');
+ var rp=PR.public_repos.map(function(r){return '<div><span>'+esc(r.repo)+'</span>'+N(r.sessions+' 次')+'</div>'}).join('');
+ slides.push({html:'<div class="inner"><div class="kicker">任務日誌 · 解密摘錄</div>'+
+ '<h2>那些讓艦隊徹夜未眠的指令</h2>'+
+ '<div class="two" style="align-items:start"><div class="log">'+ev+'</div>'+
+ '<div style="display:flex;flex-direction:column;gap:12px"><div class="unit">停靠過的公開星港</div><div class="repos">'+rp+'</div>'+
+ '<p class="lead" style="font-size:clamp(13px,1.3vw,16px)">全季造訪 '+N(PR.unique_count,'','proj_unique')+' 個工作區，其中 '+N(PR.one_session,'','proj_once')+' 個只見過一面；但有 '+N(PR.top1_share+'%','','top1')+' 的任務都投給了同一個。</p></div></div>'+
+ '</div>'});
+})();
+
+// 7 fuel & loyalty
+(function(){
+ var U=H.estimated_api_usd, F=S.families;
+ var fam=F.map(function(x){return '<div><span>'+esc(x.family)+'</span><div class="b"><i style="width:'+(x.share_tokens_pct||0)+'%"></i></div><span>'+(x.share_tokens_pct==null?'—':x.share_tokens_pct+'%')+'</span></div>'}).join('');
+ slides.push({html:'<div class="inner"><div class="kicker">燃料艙 · 推進劑消耗</div>'+
+ '<div class="two"><div style="display:flex;flex-direction:column;gap:12px">'+
+ '<h2>這趟航程的燃料費</h2>'+
+ '<div><span class="unit">至少</span> '+N('$'+U.value.toFixed(2),'gauge','usd')+'</div>'+
+ '<p class="lead">以 API 牌價估算，且只算得出有用量紀錄的部分——所以是「至少」。拿來買咖啡，夠你在深夜續好幾杯。</p>'+
+ '</div><div style="display:flex;flex-direction:column;gap:12px"><div class="unit">'+H.model_families_used+' 個模型家族 · 全部來自 xAI · 依 token 佔比</div><div class="fam">'+fam+'</div>'+
+ '<p class="lead" style="font-size:clamp(13px,1.3vw,16px)">死忠到底：一整季沒有換過陣營。</p></div></div></div>'});
+})();
+
+// 8 trophy
+(function(){
+ var A=H.year_signature.axes, keys=['volume','intensity','consistency','orchestration','breadth'], lab=['量能','強度','恆心','調度','廣度'];
+ var cx=120,cy=120,R=92,pts=[],grid='',axes='',labels='';
+ keys.forEach(function(k,i){var a=-Math.PI/2+i*2*Math.PI/5,v=Math.max(0.06,Math.min(1,A[k]/20));pts.push((cx+Math.cos(a)*R*v).toFixed(1)+','+(cy+Math.sin(a)*R*v).toFixed(1));axes+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(a)*R)+'" y2="'+(cy+Math.sin(a)*R)+'" stroke="rgba(93,255,155,.25)"/>';labels+='<text x="'+(cx+Math.cos(a)*(R+16))+'" y="'+(cy+Math.sin(a)*(R+16)+4)+'" fill="#a9d8bb" font-size="12" text-anchor="middle">'+lab[i]+'</text>'});
+ [0.33,0.66,1].forEach(function(s){var p=[];for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5;p.push((cx+Math.cos(a)*R*s)+','+(cy+Math.sin(a)*R*s))}grid+='<polygon points="'+p.join(' ')+'" fill="none" stroke="rgba(93,255,155,.18)"/>'});
+ var svg='<svg viewBox="0 0 240 240" role="img" aria-label="年度簽名雷達">'+grid+axes+'<polygon points="'+pts.join(' ')+'" fill="hsla(252,100%,70%,.35)" stroke="var(--vio)" stroke-width="2"/>'+labels+'</svg>';
+ slides.push({cls:'trophy',html:'<div class="inner"><div class="kicker">任務完成 · 年度勳章</div>'+
+ '<div class="tcard"><div><div class="unit">'+H.year+' AGENT YEAR · 年度稱號</div>'+
+ '<div class="title" id="ytitle">'+TITLE+'</div><div class="sub">'+SUB+'</div>'+
+ '<div class="kills">'+
+ '<div class="cell">'+N(f(H.sessions),'','k_sessions')+'<div class="cap">次任務出航</div></div>'+
+ '<div class="cell">'+N(wan(H.tokens_total)+' 萬','','k_tokens')+'<div class="cap">tokens 穿越大氣層</div></div>'+
+ '<div class="cell">'+N(S.fun_outliers.night_owl_share_pct+'%','','k_night')+'<div class="cap">任務在夜貓時段</div></div>'+
+ '<div class="cell">'+N(H.peak_concurrent_agents.agents+' 艘','','k_peak')+'<div class="cap">agent 同時在軌</div></div>'+
+ '</div><div class="badge">Built with · Grok Bot</div></div>'+
+ '<div class="sig">'+svg+'<p class="invite">讓你的 Agent 也替你寫一份<br>屬於你的年度回顧。</p>'+
+ '<div class="acts"><button class="act pri" type="button" id="posterBtn">⬇ 下載海報 PNG</button><button class="act" type="button" id="copyBtn">⧉ 複製分享文字</button></div></div>'+
+ '</div></div>'});
+})();
+
+// build DOM
+var deck=document.getElementById('deck'), bars=document.getElementById('bars');
+slides.forEach(function(s,i){var el=document.createElement('section');el.className='slide '+(s.cls||'');el.setAttribute('aria-label','第 '+(i+1)+' 頁');el.innerHTML=s.html;deck.appendChild(el);s.el=el;var b=document.createElement('i');bars.appendChild(b)});
+var cur=-1,busy=false;
+function go(n){
+ if(n<0||n>=slides.length||n===cur)return;
+ var prev=cur>=0?slides[cur].el:null; cur=n;
+ var el=slides[n].el;
+ if(prev){prev.classList.remove('on','in');prev.classList.add('out');setTimeout(function(){prev.classList.remove('out')},reduce?200:380)}
+ setTimeout(function(){el.classList.add('on','in');enter(n)},prev&&!reduce?180:0);
+ [].forEach.call(bars.children,function(b,i){b.classList.toggle('on',i<=n)});
+ document.getElementById('cnt').textContent=n===0?'':(n+1)+'/'+slides.length;
+ location.hash='#'+(n+1);
+}
+function next(){go(Math.min(cur+1,slides.length-1))}
+function prev(){go(Math.max(cur-1,0))}
+window.__deck={go:go,next:next,prev:prev,get cur(){return cur},count:slides.length};
+function enter(n){
+ var el=slides[n].el;
+ el.querySelectorAll('[data-to]').forEach(function(x){var to=+x.getAttribute('data-to');if(reduce){x.textContent=f(to);return}var t0=performance.now();(function st(t){var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);x.textContent=f(Math.floor(to*e));if(p<1)requestAnimationFrame(st);else x.textContent=f(to)})(t0)});
+ el.querySelectorAll('[data-w]').forEach(function(x){x.style.transform='scaleX(0)';requestAnimationFrame(function(){requestAnimationFrame(function(){x.style.transform='scaleX('+x.getAttribute('data-w')+')'})})});
+ if(slides[n].id==='night')radarOn=true;
+ if(n===0)boot();
+}
+// boot text (no numbers)
+var booted=false;
+function boot(){if(booted)return;booted=true;var lines=['> 建立上行鏈路……','> 鎖定訊號：指揮官','> 艦隊遙測解密中……'],el=document.getElementById('boot'),i=0;
+ if(reduce){el.innerHTML=lines.join('<br>');return}
+ (function tick(){if(i>=lines.length)return;el.innerHTML+=(i?'<br>':'')+lines[i++];setTimeout(tick,520)})()}
+// input
+document.addEventListener('keydown',function(e){if(document.getElementById('modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}
+ if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+deck.addEventListener('click',function(e){if(e.target.closest('button,a,textarea,input'))return;if(e.clientX<window.innerWidth*0.28)prev();else next()});
+deck.addEventListener('click',function(e){if(e.target.closest('[data-next]'))next()});
+var tx=null,ty=null;
+deck.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+deck.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();e.preventDefault()}tx=null},{passive:false});
+var wl=0;window.addEventListener('wheel',function(e){var now=Date.now();if(now-wl<700||Math.abs(e.deltaY)<20)return;wl=now;e.deltaY>0?next():prev()},{passive:true});
+
+// background oscilloscope
+var sc=document.getElementById('scope'),sx=sc.getContext('2d'),W,Hh,dpr=Math.min(2,window.devicePixelRatio||1);
+function rs(){W=sc.width=innerWidth*dpr;Hh=sc.height=innerHeight*dpr}rs();addEventListener('resize',rs);
+var hourly=TM.hourly_24h.map(function(h){return h.sessions}),hmax=Math.max.apply(null,hourly);
+var radarOn=false,rc=null,rx=null;
+function drawScope(t){
+ sx.clearRect(0,0,W,Hh);sx.strokeStyle='rgba(93,255,155,.07)';sx.lineWidth=1;var g=60*dpr;
+ for(var x=0;x<W;x+=g){sx.beginPath();sx.moveTo(x,0);sx.lineTo(x,Hh);sx.stroke()}
+ for(var y=0;y<Hh;y+=g){sx.beginPath();sx.moveTo(0,y);sx.lineTo(W,y);sx.stroke()}
+ var ph=t/1000;sx.lineWidth=2*dpr;
+ [[.72,'rgba(93,255,155,.55)',1],[.8,'hsla(252,100%,74%,.35)',-.7]].forEach(function(cfg){
+  sx.beginPath();sx.strokeStyle=cfg[1];sx.shadowColor=cfg[1];sx.shadowBlur=12*dpr;
+  for(var x=0;x<=W;x+=4*dpr){var u=x/W*24,i=Math.floor(u)%24,j=(i+1)%24,fr=u-Math.floor(u),v=(hourly[i]*(1-fr)+hourly[j]*fr)/hmax;
+   var y=Hh*cfg[0]-v*Hh*.16*Math.abs(Math.sin(ph*cfg[2]*.6+x/W*6))-Math.sin(x/(70*dpr)+ph*2*cfg[2])*6*dpr;x===0?sx.moveTo(x,y):sx.lineTo(x,y)}
+  sx.stroke()});sx.shadowBlur=0;
+}
+function drawRadar(t){
+ if(!rc){rc=document.getElementById('radar');if(!rc)return;rx=rc.getContext('2d')}
+ var w=rc.width,c=w/2,R=w*.42;rx.clearRect(0,0,w,w);
+ rx.strokeStyle='rgba(93,255,155,.25)';rx.lineWidth=1;
+ [.33,.66,1].forEach(function(s){rx.beginPath();rx.arc(c,c,R*s,0,Math.PI*2);rx.stroke()});
+ for(var h=0;h<24;h++){var a=-Math.PI/2+h/24*Math.PI*2,v=hourly[h]/hmax;
+  rx.strokeStyle=h>=18||h<4?'rgba(93,255,155,.95)':'hsla(252,100%,74%,.8)';rx.lineWidth=w/60;rx.lineCap='round';
+  rx.beginPath();rx.moveTo(c+Math.cos(a)*R*.12,c+Math.sin(a)*R*.12);rx.lineTo(c+Math.cos(a)*R*(.12+.88*v),c+Math.sin(a)*R*(.12+.88*v));if(v>0)rx.stroke()}
+ rx.fillStyle='#a9d8bb';rx.font='600 '+(w/26)+'px '+getComputedStyle(document.body).getPropertyValue('--mono');rx.textAlign='center';rx.textBaseline='middle';
+ [0,6,12,18].forEach(function(h){var a=-Math.PI/2+h/24*Math.PI*2;rx.fillText(String(h).padStart(2,'0'),c+Math.cos(a)*(R+w*.05),c+Math.sin(a)*(R+w*.05))});
+ var sa=-Math.PI/2+((t/2600)%1)*Math.PI*2;var gr=rx.createConicGradient?rx.createConicGradient(sa-0.9,c,c):null;
+ if(gr&&!reduce){gr.addColorStop(0,'rgba(93,255,155,0)');gr.addColorStop(.14,'rgba(93,255,155,.28)');gr.addColorStop(.143,'rgba(93,255,155,0)');rx.fillStyle=gr;rx.beginPath();rx.arc(c,c,R,0,Math.PI*2);rx.fill()}
+}
+function loop(t){drawScope(reduce?0:t);if(slides[cur]&&slides[cur].id==='night')drawRadar(reduce?0:t);if(!reduce)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+if(reduce){addEventListener('resize',function(){drawScope(0)})}
+
+// toast/modal
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},1800)}
+function openModal(html){document.getElementById('modalBox').innerHTML=html+'<button class="act x" type="button" id="mx">關閉</button>';document.getElementById('modal').classList.add('on');document.getElementById('mx').onclick=closeModal}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')closeModal()});
+document.getElementById('infoBtn').addEventListener('click',function(){var M=S.meta;openModal('<h3>資料與隱私</h3><ul>'+
+ '<li>觀測窗口：'+M.coverage.period_start+' → '+M.coverage.period_end+'，資料來自本機 '+M.sources_collected.map(esc).join('、')+' 的使用紀錄統計。</li>'+
+ '<li>收集深度：含去敏主題摘要；路徑已匿名、密鑰已遮蔽；非公開專案只以匿名計數呈現。</li>'+
+ '<li>頁面只嵌入畫面上用到的數字與摘要句，原始對話紀錄未進入本頁。</li>'+
+ (M.dsh_partial?'<li>DeepSeek Harness 有部分紀錄因本機缺 zstd 未能解壓，相關回合數與 token 未計入。</li>':'')+
+ '<li>費用為依 API 牌價的估算，只涵蓋有用量紀錄的部分，因此標示「至少」。</li>'+
+ '<li>「agent 工時」是 agents 並行出勤的時數，不代表你本人寫程式的時數；夜間靜默與 4 點紀錄量的是全部 agent（含背景執行）。</li>'+
+ '</ul><p style="margin-top:10px">產生工具：<a style="color:var(--ph)" href="https://github.com/klarkxy/year-of-agents">github.com/klarkxy/year-of-agents</a></p>')});
+
+// share text
+function shareText(){var url=location.protocol.indexOf('http')===0?location.href.split('#')[0]:'';
+ return '我的 '+H.year+' Agent 年度報告：《'+TITLE+'》🛰️\n'+f(H.sessions)+' 次出航 · '+wan(H.tokens_total)+' 萬 tokens · '+S.fun_outliers.night_owl_share_pct+'% 夜貓時段 · 最多 '+H.peak_concurrent_agents.agents+' 個 agent 同時在軌\n'+(url?'線上看 👉 '+url+'\n':'')+'讓你的 Agent 也給你寫一份 👇\n'+TRIGGER}
+window.__shareText=shareText;
+function fallbackCopy(txt){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok}catch(e){return false}}
+function copy(txt){
+ function manual(){openModal('<h3>手動複製</h3><p>瀏覽器不讓自動複製，請長按或全選下面的文字：</p><textarea readonly>'+esc(txt)+'</textarea>');var ta=document.querySelector('#modalBox textarea');ta.focus();ta.select()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast('已複製 ✓')},function(){fallbackCopy(txt)?toast('已複製 ✓'):manual()})}
+ else{fallbackCopy(txt)?toast('已複製 ✓'):manual()}}
+document.addEventListener('click',function(e){if(e.target.closest('#copyBtn'))copy(shareText())});
+
+// poster
+function fit(ctx,txt,max,size,weight,fam){var s=size;do{ctx.font=weight+' '+s+'px '+fam;if(ctx.measureText(txt).width<=max)break;s-=2}while(s>10);return s}
+async function drawPoster(){
+ try{await document.fonts.ready}catch(e){}
+ var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d');
+ var sans=getComputedStyle(document.body).getPropertyValue('--sans'),mono=getComputedStyle(document.body).getPropertyValue('--mono');
+ var bg=c.createRadialGradient(300,120,50,540,600,1100);bg.addColorStop(0,'#160f3a');bg.addColorStop(.45,'#03100a');bg.addColorStop(1,'#010403');c.fillStyle=bg;c.fillRect(0,0,1080,1350);
+ c.strokeStyle='rgba(93,255,155,.08)';c.lineWidth=1;for(var x=0;x<=1080;x+=54){c.beginPath();c.moveTo(x,0);c.lineTo(x,1350);c.stroke()}for(var y=0;y<=1350;y+=54){c.beginPath();c.moveTo(0,y);c.lineTo(1080,y);c.stroke()}
+ c.strokeStyle='#5dff9b';c.lineWidth=4;c.strokeRect(40,40,1000,1270);
+ c.fillStyle='#b897ff';c.font='700 26px '+mono;c.textBaseline='alphabetic';c.fillText('■ MISSION · YOA · '+H.year+' AGENT YEAR',84,110);
+ c.fillStyle='#e9fff1';c.shadowColor='rgba(93,255,155,.8)';c.shadowBlur=28;var ts=fit(c,TITLE,912,128,'900',sans);c.fillText(TITLE,84,260);c.shadowBlur=0;
+ c.fillStyle='#b897ff';fit(c,SUB,912,30,'700',mono);c.fillText(SUB,84,312);
+ // hourly radar wave
+ var cx=820,cy=520,R=150;c.strokeStyle='rgba(93,255,155,.25)';c.lineWidth=2;[.33,.66,1].forEach(function(s){c.beginPath();c.arc(cx,cy,R*s,0,Math.PI*2);c.stroke()});
+ for(var h=0;h<24;h++){var a=-Math.PI/2+h/24*Math.PI*2,v=hourly[h]/hmax;if(!v)continue;c.strokeStyle=h>=18||h<4?'#5dff9b':'#b897ff';c.lineWidth=12;c.lineCap='round';c.beginPath();c.moveTo(cx+Math.cos(a)*R*.14,cy+Math.sin(a)*R*.14);c.lineTo(cx+Math.cos(a)*R*(.14+.86*v),cy+Math.sin(a)*R*(.14+.86*v));c.stroke()}
+ c.fillStyle='#a9d8bb';c.font='600 22px '+mono;c.textAlign='center';c.fillText('24H 夜班雷達',cx,cy+R+44);c.textAlign='left';
+ // headline left
+ c.fillStyle='#a9d8bb';c.font='600 26px '+sans;c.fillText('全年最忙的時刻',84,430);
+ c.fillStyle='#5dff9b';c.shadowColor='rgba(93,255,155,.7)';c.shadowBlur=24;c.font='700 150px '+mono;c.fillText(String(S.fun_outliers.busiest_hour_ever.hour).padStart(2,'0')+':00',76,590);c.shadowBlur=0;
+ c.fillStyle='#a9d8bb';c.font='600 26px '+sans;c.fillText('夜貓時段佔 '+S.fun_outliers.night_owl_share_pct+'%',84,640);
+ // stats grid
+ var st=[[f(H.sessions),'次任務出航'],[wan(H.tokens_total)+' 萬','tokens 穿越大氣層'],[H.peak_concurrent_agents.agents+' 艘','agent 同時在軌'],[H.longest_streak_days+' 天','最長連續出勤']];
+ st.forEach(function(s,i){var x=84+(i%2)*466,y=760+Math.floor(i/2)*200;c.strokeStyle='rgba(93,255,155,.45)';c.lineWidth=2;c.strokeRect(x,y,446,176);
+  c.fillStyle='#5dff9b';c.shadowColor='rgba(93,255,155,.6)';c.shadowBlur=16;fit(c,s[0],400,84,'700',mono);c.fillText(s[0],x+24,y+100);c.shadowBlur=0;
+  c.fillStyle='#cdeedb';fit(c,s[1],400,28,'600',sans);c.fillText(s[1],x+24,y+146)});
+ // footer
+ c.fillStyle='#5dff9b';c.fillRect(84,1196,300,46);c.fillStyle='#020604';c.font='700 22px '+mono;c.fillText('Built with · Grok Bot',100,1227);
+ c.fillStyle='#7fbf97';fit(c,'year-of-agents · github.com/klarkxy/year-of-agents',912,24,'600',mono);c.fillText('year-of-agents · github.com/klarkxy/year-of-agents',84,1284);
+ return cv;
+}
+window.__poster=async function(){var cv=await drawPoster();return cv.toDataURL('image/png')};
+document.addEventListener('click',async function(e){if(!e.target.closest('#posterBtn'))return;
+ var cv=await drawPoster(),url=cv.toDataURL('image/png');
+ var inApp=/MicroMessenger|; wv\)/i.test(navigator.userAgent);
+ if(inApp){openModal('<h3>長按圖片儲存</h3><img alt="年度海報" src="'+url+'">');return}
+ try{var a=document.createElement('a');a.href=url;a.download='agent-year-'+H.year+'-poster.png';document.body.appendChild(a);a.click();a.remove();toast('海報已下載 ✓')}catch(err){openModal('<h3>長按圖片儲存</h3><img alt="年度海報" src="'+url+'">')}});
+
+var start=parseInt((location.hash||'').slice(1),10);go(start>0&&start<=slides.length?start-1:0);
+})();
+</script>
+</body>
+</html>
